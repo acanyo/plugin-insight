@@ -274,7 +274,7 @@ function routeTone(route: RequestRouteItem): HealthStatus {
         <VAlert
           v-if="pluginsError && plugins"
           class="insight-refresh-error"
-          type="error"
+          color="danger"
           :title="`插件排行刷新失败：${pluginsError}`"
           :closable="false"
         />
@@ -426,7 +426,7 @@ function routeTone(route: RequestRouteItem): HealthStatus {
         <VAlert
           v-if="routesError && routes"
           class="insight-refresh-error"
-          type="error"
+          color="danger"
           :title="`${routeRankingPresentation.title}刷新失败：${routesError}`"
           :closable="false"
         />
@@ -565,7 +565,8 @@ function routeTone(route: RequestRouteItem): HealthStatus {
 </template>
 
 <style scoped>
-.plugin-detail-link {
+@layer halo-plugins.insight {
+  .plugin-detail-link {
   color: var(--insight-primary);
   text-align: left;
   font-weight: 650;
@@ -593,8 +594,8 @@ function routeTone(route: RequestRouteItem): HealthStatus {
 .sort-select select {
   min-width: 102px;
   padding: 6px 26px 6px 9px;
-  border: 1px solid var(--insight-border-strong);
-  border-radius: 7px;
+  border: 1px solid var(--ui-color-input);
+  border-radius: var(--ui-radius-md);
   color: var(--insight-ink);
   background: var(--insight-surface);
   font: inherit;
@@ -743,8 +744,8 @@ function routeTone(route: RequestRouteItem): HealthStatus {
 .impact-cell__bar {
   height: 6px;
   overflow: hidden;
-  border-radius: 3px;
-  background: #e5e7eb;
+  border-radius: var(--ui-radius-xs);
+  background: var(--ui-color-surface-muted);
 }
 
 .impact-cell__bar i {
@@ -840,11 +841,11 @@ function routeTone(route: RequestRouteItem): HealthStatus {
   align-items: center;
   justify-content: center;
   padding: 2px 5px;
-  border: 1px solid #bfdbfe;
-  border-radius: 4px;
+  border: 1px solid color-mix(in oklab, var(--ui-color-primary) 28%, transparent);
+  border-radius: var(--ui-radius-sm);
   color: var(--insight-primary);
   background: var(--insight-primary-soft);
-  font-family: 'SFMono-Regular', Consolas, monospace;
+  font-family: var(--ui-font-mono);
   font-size: 10px;
   font-weight: 700;
 }
@@ -879,5 +880,6 @@ function routeTone(route: RequestRouteItem): HealthStatus {
   .route-detail-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 }
 </style>

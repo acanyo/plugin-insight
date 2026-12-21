@@ -18,7 +18,8 @@ defineProps<{
 </template>
 
 <style scoped>
-.section-heading {
+@layer halo-plugins.insight {
+  .section-heading {
   display: flex;
   min-height: 58px;
   align-items: center;
@@ -63,5 +64,6 @@ p {
   .section-heading__actions {
     width: 100%;
   }
+}
 }
 </style>

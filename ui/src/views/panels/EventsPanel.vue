@@ -122,7 +122,7 @@ const emit = defineEmits<{
       <VAlert
         v-if="error && events"
         class="insight-refresh-error"
-        type="error"
+        color="danger"
         :title="`事件刷新失败：${error}`"
         :closable="false"
       />
@@ -168,7 +168,8 @@ const emit = defineEmits<{
 </template>
 
 <style scoped>
-.select-control {
+@layer halo-plugins.insight {
+  .select-control {
   position: relative;
   display: inline-flex;
   min-width: 108px;
@@ -181,8 +182,8 @@ const emit = defineEmits<{
   height: 100%;
   appearance: none;
   padding: 0 28px 0 10px;
-  border: 1px solid var(--insight-border-strong);
-  border-radius: 4px;
+  border: 1px solid var(--ui-color-input);
+  border-radius: var(--ui-radius-sm);
   color: var(--insight-ink);
   background: var(--insight-surface);
   font: inherit;
@@ -305,9 +306,9 @@ const emit = defineEmits<{
   min-height: 20px;
   align-items: center;
   padding: 1px 5px;
-  border-radius: 4px;
+  border-radius: var(--ui-radius-sm);
   color: var(--insight-muted);
-  background: #f3f4f6;
+  background: var(--ui-color-surface-muted);
   font-size: 10px;
 }
 
@@ -363,5 +364,6 @@ const emit = defineEmits<{
   .timeline-item__body {
     grid-column: 2;
   }
+}
 }
 </style>

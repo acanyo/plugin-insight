@@ -18,7 +18,8 @@ defineProps<{ items: ResourceDetail[] }>()
 </template>
 
 <style scoped>
-.resource-details {
+@layer halo-plugins.insight {
+  .resource-details {
   display: grid;
   margin: 0;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -83,5 +84,6 @@ defineProps<{ items: ResourceDetail[] }>()
   .resource-details div:last-child {
     border-bottom: 0;
   }
+}
 }
 </style>

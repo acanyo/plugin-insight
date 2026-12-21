@@ -411,7 +411,7 @@ function handleInteractionKeydown(event: KeyboardEvent): void {
           :cy="endpoint.y"
           r="3.5"
           :fill="endpoint.color"
-          stroke="var(--insight-surface)"
+          stroke="var(--ui-color-surface)"
           stroke-width="2"
           vector-effect="non-scaling-stroke"
         />
@@ -429,7 +429,7 @@ function handleInteractionKeydown(event: KeyboardEvent): void {
             :cy="item.y"
             r="4"
             :fill="item.color"
-            stroke="var(--insight-surface)"
+            stroke="var(--ui-color-surface)"
             stroke-width="2"
             vector-effect="non-scaling-stroke"
           />
@@ -471,7 +471,8 @@ function handleInteractionKeydown(event: KeyboardEvent): void {
 </template>
 
 <style scoped>
-.trend-chart {
+@layer halo-plugins.insight {
+  .trend-chart {
   min-width: 0;
   padding: 11px 14px 10px;
 }
@@ -554,7 +555,7 @@ function handleInteractionKeydown(event: KeyboardEvent): void {
 }
 
 .trend-chart__grid line {
-  stroke: #e5e7eb;
+  stroke: var(--ui-color-border);
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
@@ -564,7 +565,7 @@ function handleInteractionKeydown(event: KeyboardEvent): void {
 }
 
 .trend-chart__threshold line {
-  stroke: var(--insight-amber);
+  stroke: var(--ui-color-warning-strong);
   stroke-dasharray: 4 4;
   stroke-width: 1;
   opacity: 0.8;
@@ -572,7 +573,7 @@ function handleInteractionKeydown(event: KeyboardEvent): void {
 }
 
 .trend-chart__threshold text {
-  fill: var(--insight-amber);
+  fill: var(--ui-color-warning-strong);
   font-size: 9px;
 }
 
@@ -585,13 +586,13 @@ function handleInteractionKeydown(event: KeyboardEvent): void {
 }
 
 .trend-chart__interaction-layer:focus-visible {
-  border-radius: 2px;
-  outline: 2px solid var(--insight-primary);
+  border-radius: var(--ui-radius-xs);
+  outline: 2px solid var(--ui-color-ring);
   outline-offset: 1px;
 }
 
 .trend-chart__hover-guide line {
-  stroke: var(--insight-border-strong);
+  stroke: var(--ui-color-border-strong);
   stroke-dasharray: 2 3;
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
@@ -603,18 +604,18 @@ function handleInteractionKeydown(event: KeyboardEvent): void {
   z-index: 2;
   min-width: 144px;
   padding: 8px 10px;
-  border: 1px solid var(--insight-border-strong);
-  border-radius: 5px;
-  background: rgb(255 255 255 / 96%);
-  box-shadow: 0 8px 22px rgb(15 23 42 / 12%);
-  color: var(--insight-ink);
+  border: 1px solid var(--ui-color-border-strong);
+  border-radius: var(--ui-radius-sm);
+  background: color-mix(in oklab, var(--ui-color-surface-elevated) 96%, transparent);
+  box-shadow: var(--ui-shadow-md);
+  color: var(--ui-color-foreground);
   pointer-events: none;
 }
 
 .trend-chart__tooltip-time {
   margin-bottom: 6px;
-  color: var(--insight-subtle);
-  font-family: 'SFMono-Regular', Consolas, monospace;
+  color: var(--ui-color-foreground-muted);
+  font-family: var(--ui-font-mono);
   font-size: 10px;
 }
 
@@ -624,7 +625,7 @@ function handleInteractionKeydown(event: KeyboardEvent): void {
   align-items: center;
   gap: 6px;
   min-height: 18px;
-  font-size: var(--insight-text-xs);
+  font-size: var(--insight-text-xs, 11px);
 }
 
 .trend-chart__tooltip-row i {
@@ -634,14 +635,14 @@ function handleInteractionKeydown(event: KeyboardEvent): void {
 }
 
 .trend-chart__tooltip-row strong {
-  font-family: 'SFMono-Regular', Consolas, monospace;
-  font-size: var(--insight-text-xs);
+  font-family: var(--ui-font-mono);
+  font-size: var(--insight-text-xs, 11px);
   font-weight: 600;
 }
 
 .trend-chart text {
-  fill: var(--insight-subtle);
-  font-family: 'SFMono-Regular', Consolas, monospace;
+  fill: var(--ui-color-foreground-muted);
+  font-family: var(--ui-font-mono);
   font-size: 10px;
 }
 
@@ -655,5 +656,6 @@ function handleInteractionKeydown(event: KeyboardEvent): void {
   .trend-chart__legend-item {
     transition: none;
   }
+}
 }
 </style>

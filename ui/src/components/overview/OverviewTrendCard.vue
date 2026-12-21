@@ -54,12 +54,14 @@ const emit = defineEmits<{ retry: [] }>()
 </template>
 
 <style scoped>
-.overview-trend-card--compact :deep(.section-heading) {
-  min-height: 50px;
-}
+@layer halo-plugins.insight {
+  .overview-trend-card--compact :deep(.section-heading) {
+    min-height: 50px;
+  }
 
-.overview-trend-card--compact :deep(.trend-chart) {
-  padding-top: 8px;
-  padding-bottom: 6px;
+  .overview-trend-card--compact :deep(.trend-chart) {
+    padding-top: 8px;
+    padding-bottom: 6px;
+  }
 }
 </style>

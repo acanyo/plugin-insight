@@ -117,7 +117,7 @@ function statusLabel(status: string): string {
         <VAlert
           v-if="error && alerts"
           class="insight-refresh-error"
-          type="error"
+          color="danger"
           :title="`告警刷新失败：${error}`"
           :closable="false"
         />
@@ -197,7 +197,8 @@ function statusLabel(status: string): string {
 </template>
 
 <style scoped>
-.alerts-panel {
+@layer halo-plugins.insight {
+  .alerts-panel {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -210,7 +211,7 @@ function statusLabel(status: string): string {
   gap: 5px;
   padding: 5px 9px;
   border: 1px solid var(--insight-border);
-  border-radius: 6px;
+  border-radius: var(--ui-radius-md);
   color: var(--insight-muted);
   background: var(--insight-surface);
   font-size: 11px;
@@ -237,7 +238,7 @@ function statusLabel(status: string): string {
   display: grid;
   overflow: hidden;
   border: 1px solid var(--insight-border);
-  border-radius: 4px;
+  border-radius: var(--ui-radius-sm);
   background: var(--insight-surface);
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -444,5 +445,6 @@ function statusLabel(status: string): string {
   .alert-row__action {
     justify-content: flex-start;
   }
+}
 }
 </style>

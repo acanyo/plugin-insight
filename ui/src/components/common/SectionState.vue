@@ -18,7 +18,7 @@ defineEmits<{ retry: [] }>()
     <span>正在读取监控数据</span>
   </div>
   <div v-else-if="error" class="section-state section-state--error" role="alert">
-    <VAlert type="error" :title="error" :closable="false" />
+    <VAlert color="danger" :title="error" :closable="false" />
     <VButton size="sm" @click="$emit('retry')">重试</VButton>
   </div>
   <VEmpty v-else-if="empty" :title="emptyTitle || '暂无数据'">
@@ -33,7 +33,8 @@ defineEmits<{ retry: [] }>()
 </template>
 
 <style scoped>
-.section-state {
+@layer halo-plugins.insight {
+  .section-state {
   display: flex;
   min-height: 180px;
   align-items: center;
@@ -47,5 +48,6 @@ defineEmits<{ retry: [] }>()
 .section-state--error {
   flex-direction: column;
   align-items: stretch;
+}
 }
 </style>

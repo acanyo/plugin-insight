@@ -21,7 +21,7 @@ const labels: Record<string, string> = {
       </div>
       <VButton size="sm" :loading="loading" @click="refresh()">刷新</VButton>
     </header>
-    <VAlert v-if="error" type="error" :title="error" :closable="false" />
+    <VAlert v-if="error" color="danger" :title="error" :closable="false" />
     <div v-if="data?.length" class="insight-table-wrap">
       <table class="insight-table">
         <thead>

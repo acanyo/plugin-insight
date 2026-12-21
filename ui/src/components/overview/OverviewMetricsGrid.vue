@@ -101,13 +101,14 @@ const alertDetail = computed(() => {
 </template>
 
 <style scoped>
-.metric-cluster {
-  overflow: hidden;
-  border: 1px solid var(--insight-border);
-  border-radius: 6px;
-  background: var(--insight-surface);
-  box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
-}
+@layer halo-plugins.insight {
+  .metric-cluster {
+    overflow: hidden;
+    border: 1px solid var(--insight-border);
+    border-radius: var(--ui-radius-md);
+    background: var(--insight-surface);
+    box-shadow: var(--ui-shadow-xs);
+  }
 
 .metric-cluster__heading {
   display: flex;
@@ -169,5 +170,6 @@ const alertDetail = computed(() => {
   .metric-grid :deep(.metric-card:last-child) {
     border-bottom: 0;
   }
+}
 }
 </style>

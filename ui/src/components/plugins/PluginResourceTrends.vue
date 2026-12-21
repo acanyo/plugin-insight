@@ -50,8 +50,10 @@ const allocation = computed(() =>
   </div>
 </template>
 <style scoped>
-.plugin-trends {
-  display: grid;
-  gap: 16px;
+@layer halo-plugins.insight {
+  .plugin-trends {
+    display: grid;
+    gap: 16px;
+  }
 }
 </style>

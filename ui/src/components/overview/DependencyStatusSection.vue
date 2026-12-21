@@ -66,7 +66,8 @@ function providerLabel(displayName: string | null | undefined, pluginId: string)
 </template>
 
 <style scoped>
-.service-list {
+@layer halo-plugins.insight {
+  .service-list {
   display: flex;
   flex-direction: column;
 }
@@ -86,7 +87,7 @@ function providerLabel(displayName: string | null | undefined, pluginId: string)
   width: 28px;
   height: 28px;
   border: 1px solid var(--insight-border);
-  border-radius: 6px;
+  border-radius: var(--ui-radius-md);
   color: var(--insight-muted);
   background: var(--insight-surface-muted);
   place-items: center;
@@ -98,19 +99,19 @@ function providerLabel(displayName: string | null | undefined, pluginId: string)
 }
 
 .service-row__icon--healthy {
-  border-color: #bbf7d0;
+  border-color: color-mix(in oklab, var(--ui-color-success) 30%, transparent);
   color: var(--insight-green);
   background: var(--insight-green-soft);
 }
 
 .service-row__icon--warning {
-  border-color: #fde68a;
+  border-color: color-mix(in oklab, var(--ui-color-warning) 35%, transparent);
   color: var(--insight-amber);
   background: var(--insight-amber-soft);
 }
 
 .service-row__icon--critical {
-  border-color: #fecaca;
+  border-color: color-mix(in oklab, var(--ui-color-danger) 30%, transparent);
   color: var(--insight-red);
   background: var(--insight-red-soft);
 }
@@ -144,5 +145,6 @@ function providerLabel(displayName: string | null | undefined, pluginId: string)
   color: var(--insight-subtle);
   font-size: 10px;
   line-height: 15px;
+}
 }
 </style>

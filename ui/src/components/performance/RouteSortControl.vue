@@ -30,34 +30,36 @@ function updateSort(event: Event): void {
 </template>
 
 <style scoped>
-.route-sort-select {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--insight-subtle);
-  font-size: 11px;
-  font-weight: 600;
-}
+@layer halo-plugins.insight {
+  .route-sort-select {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--insight-subtle);
+    font-size: 11px;
+    font-weight: 600;
+  }
 
-.route-sort-select select {
-  min-width: 104px;
-  padding: 6px 26px 6px 9px;
-  border: 1px solid var(--insight-border-strong);
-  border-radius: 7px;
-  color: var(--insight-ink);
-  background: var(--insight-surface);
-  font: inherit;
-  font-size: 11px;
-  cursor: pointer;
-  transition:
-    border-color 140ms ease,
-    box-shadow 140ms ease;
-}
+  .route-sort-select select {
+    min-width: 104px;
+    padding: 6px 26px 6px 9px;
+    border: 1px solid var(--ui-color-input);
+    border-radius: var(--ui-radius-md);
+    color: var(--insight-ink);
+    background: var(--insight-surface);
+    font: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    transition:
+      border-color 140ms ease,
+      box-shadow 140ms ease;
+  }
 
-.route-sort-select select:hover,
-.route-sort-select select:focus {
-  border-color: var(--insight-primary);
-  box-shadow: 0 0 0 3px var(--insight-primary-soft);
-  outline: 0;
+  .route-sort-select select:hover,
+  .route-sort-select select:focus {
+    border-color: var(--insight-primary);
+    box-shadow: 0 0 0 3px var(--insight-primary-soft);
+    outline: 0;
+  }
 }
 </style>

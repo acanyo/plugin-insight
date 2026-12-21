@@ -18,7 +18,7 @@ const { data, loading, error, refresh } = useDiagnosticResource<OverheadSnapshot
       </div>
       <VButton :loading="loading" @click="refresh()">刷新</VButton>
     </header>
-    <VAlert v-if="error" type="error" :title="error" :closable="false" />
+    <VAlert v-if="error" color="danger" :title="error" :closable="false" />
     <template v-if="data">
       <div class="overhead-summary">
         <span
@@ -94,15 +94,17 @@ const { data, loading, error, refresh } = useDiagnosticResource<OverheadSnapshot
   </section>
 </template>
 <style scoped>
-.overhead-summary {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  font-size: 12px;
-}
-.overhead-summary span {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+@layer halo-plugins.insight {
+  .overhead-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 12px;
+  }
+  .overhead-summary span {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
 }
 </style>

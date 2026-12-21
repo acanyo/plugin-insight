@@ -51,7 +51,7 @@ const details = computed<ResourceDetail[]>(() => [
       <template #actions>
         <VButton
           v-permission="[INSIGHT_MANAGE_PERMISSION]"
-          type="danger"
+          color="danger"
           size="sm"
           :loading="clearingData"
           @click="emit('clearMonitoringData')"

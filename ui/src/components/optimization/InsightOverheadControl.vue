@@ -63,58 +63,60 @@ const emit = defineEmits<{
 </template>
 
 <style scoped>
-.overhead-control {
-  display: grid;
-  align-items: center;
-  grid-template-columns: minmax(240px, 1fr) auto auto;
-  gap: 16px;
-  padding: 11px 13px;
-  border: 1px solid var(--insight-border);
-  border-radius: 6px;
-  background: var(--insight-surface-muted);
-}
-
-.overhead-copy > div {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.overhead-copy strong {
-  color: var(--insight-ink);
-  font-size: 12px;
-  font-weight: 650;
-}
-
-.overhead-copy p {
-  margin: 5px 0 0;
-  color: var(--insight-muted);
-  font-size: 11px;
-  line-height: 1.5;
-}
-
-.overhead-values {
-  display: flex;
-  align-items: flex-end;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.overhead-values span {
-  color: var(--insight-subtle);
-  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
-  font-size: 10px;
-  white-space: nowrap;
-}
-
-@media (max-width: 640px) {
+@layer halo-plugins.insight {
   .overhead-control {
-    align-items: flex-start;
-    grid-template-columns: 1fr;
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(240px, 1fr) auto auto;
+    gap: 16px;
+    padding: 11px 13px;
+    border: 1px solid var(--ui-color-border);
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-color-surface-subtle);
+  }
+
+  .overhead-copy > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .overhead-copy strong {
+    color: var(--ui-color-foreground);
+    font-size: 12px;
+    font-weight: 650;
+  }
+
+  .overhead-copy p {
+    margin: 5px 0 0;
+    color: var(--ui-color-foreground-secondary);
+    font-size: 11px;
+    line-height: 1.5;
   }
 
   .overhead-values {
-    align-items: flex-start;
+    display: flex;
+    align-items: flex-end;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .overhead-values span {
+    color: var(--ui-color-foreground-muted);
+    font-family: var(--ui-font-mono);
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 640px) {
+    .overhead-control {
+      align-items: flex-start;
+      grid-template-columns: 1fr;
+    }
+
+    .overhead-values {
+      align-items: flex-start;
+    }
   }
 }
 </style>

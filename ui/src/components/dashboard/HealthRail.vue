@@ -60,16 +60,17 @@ const resolvedItems = computed(() =>
 </template>
 
 <style scoped>
-.health-rail {
-  display: grid;
-  min-width: 0;
-  overflow: visible;
-  border: 1px solid var(--insight-border);
-  border-radius: 6px;
-  background: var(--insight-surface);
-  box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
+@layer halo-plugins.insight {
+  .health-rail {
+    display: grid;
+    min-width: 0;
+    overflow: visible;
+    border: 1px solid var(--insight-border);
+    border-radius: var(--ui-radius-md);
+    background: var(--insight-surface);
+    box-shadow: var(--ui-shadow-xs);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 
 .health-rail__item {
   display: grid;
@@ -129,7 +130,7 @@ const resolvedItems = computed(() =>
 }
 
 .health-rail__status-trigger:focus-visible {
-  outline: 2px solid var(--insight-accent);
+  outline: 2px solid var(--ui-color-ring);
   outline-offset: 2px;
 }
 
@@ -142,9 +143,9 @@ const resolvedItems = computed(() =>
   max-width: 280px;
   padding: 8px 10px;
   border: 1px solid var(--insight-border);
-  border-radius: 5px;
-  background: var(--insight-surface);
-  box-shadow: 0 6px 18px rgb(15 23 42 / 14%);
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-color-surface-elevated);
+  box-shadow: var(--ui-shadow-md);
   color: var(--insight-ink);
   font-size: var(--insight-text-xs);
   font-weight: 500;
@@ -217,5 +218,6 @@ const resolvedItems = computed(() =>
   .health-rail__item:last-child {
     border-bottom: 0;
   }
+}
 }
 </style>

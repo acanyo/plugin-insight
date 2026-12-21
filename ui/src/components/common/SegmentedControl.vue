@@ -33,53 +33,55 @@ defineEmits<{ 'update:modelValue': [value: string] }>()
 </template>
 
 <style scoped>
-.segmented {
-  display: inline-flex;
-  min-height: 32px;
-  align-items: stretch;
-  padding: 2px;
-  border: 1px solid var(--insight-border);
-  border-radius: 6px;
-  background: #f3f4f6;
-}
-
-.segmented__item {
-  min-width: 64px;
-  padding: 4px 9px;
-  border: 0;
-  border-radius: 4px;
-  color: var(--insight-muted);
-  background: transparent;
-  font: inherit;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 18px;
-  cursor: pointer;
-}
-
-.segmented__item:hover {
-  color: var(--insight-ink);
-}
-
-.segmented__item--active {
-  color: var(--insight-primary);
-  background: var(--insight-surface);
-  box-shadow: 0 1px 2px rgb(15 23 42 / 10%);
-}
-
-.segmented--compact .segmented__item {
-  min-width: 50px;
-  padding-inline: 7px;
-}
-
-@media (max-width: 640px) {
+@layer halo-plugins.insight {
   .segmented {
-    width: 100%;
-    overflow-x: auto;
+    display: inline-flex;
+    min-height: 32px;
+    align-items: stretch;
+    padding: 2px;
+    border: 1px solid var(--ui-color-border);
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-color-surface-muted);
   }
 
   .segmented__item {
-    flex: 1 0 auto;
+    min-width: 64px;
+    padding: 4px 9px;
+    border: 0;
+    border-radius: var(--ui-radius-sm);
+    color: var(--ui-color-foreground-secondary);
+    background: transparent;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 18px;
+    cursor: pointer;
+  }
+
+  .segmented__item:hover {
+    color: var(--ui-color-foreground);
+  }
+
+  .segmented__item--active {
+    color: var(--ui-color-primary-strong);
+    background: var(--ui-color-surface);
+    box-shadow: var(--ui-shadow-xs);
+  }
+
+  .segmented--compact .segmented__item {
+    min-width: 50px;
+    padding-inline: 7px;
+  }
+
+  @media (max-width: 640px) {
+    .segmented {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .segmented__item {
+      flex: 1 0 auto;
+    }
   }
 }
 </style>

@@ -1,133 +1,129 @@
-.insight-shell {
-  --insight-canvas: #f3f6fa;
-  --insight-surface: #ffffff;
-  --insight-surface-muted: #f8fafc;
-  --insight-ink: #111827;
-  --insight-muted: #4b5563;
-  --insight-subtle: #6b7280;
-  --insight-text-xs: 11px;
-  --insight-text-sm: 12px;
-  --insight-text-base: 13px;
-  --insight-border: #e5e7eb;
-  --insight-border-strong: #d1d5db;
-  --insight-primary: rgb(var(--colors-secondary, 37 99 235) / 1);
-  --insight-primary-soft: rgb(var(--colors-secondary, 37 99 235) / 8%);
-  --insight-green: #16a34a;
-  --insight-green-soft: #f0fdf4;
-  --insight-amber: #ca8a04;
-  --insight-amber-soft: #fefce8;
-  --insight-red: #dc2626;
-  --insight-red-soft: #fef2f2;
-  min-height: 100%;
-  color: var(--insight-ink);
-  background: var(--insight-canvas);
-  font-family:
-    ui-sans-serif,
-    -apple-system,
-    BlinkMacSystemFont,
-    'PingFang SC',
-    'Segoe UI',
-    sans-serif;
-  letter-spacing: 0;
-}
+@layer halo-plugins.insight {
+  .insight-shell {
+    --insight-canvas: var(--ui-color-background);
+    --insight-surface: var(--ui-color-surface);
+    --insight-surface-muted: var(--ui-color-surface-subtle);
+    --insight-ink: var(--ui-color-foreground);
+    --insight-muted: var(--ui-color-foreground-secondary);
+    --insight-subtle: var(--ui-color-foreground-muted);
+    --insight-text-xs: 11px;
+    --insight-text-sm: 12px;
+    --insight-text-base: 13px;
+    --insight-border: var(--ui-color-border);
+    --insight-border-strong: var(--ui-color-border-strong);
+    --insight-primary: var(--ui-color-primary-strong);
+    --insight-primary-soft: var(--ui-color-primary-soft);
+    --insight-green: var(--ui-color-success-strong);
+    --insight-green-soft: var(--ui-color-success-soft);
+    --insight-amber: var(--ui-color-warning-strong);
+    --insight-amber-soft: var(--ui-color-warning-soft);
+    --insight-red: var(--ui-color-danger-strong);
+    --insight-red-soft: var(--ui-color-danger-soft);
+    min-height: 100%;
+    color: var(--insight-ink);
+    background: var(--insight-canvas);
+    font-family: var(--ui-font-sans);
+    letter-spacing: 0;
+  }
 
-.insight-shell *,
-.insight-shell *::before,
-.insight-shell *::after {
-  box-sizing: border-box;
-  letter-spacing: 0;
-}
-
-.insight-shell button,
-.insight-shell a,
-.insight-shell select {
-  -webkit-tap-highlight-color: transparent;
-}
-
-.insight-shell :where(button, a, select):focus-visible {
-  outline: 2px solid var(--insight-primary);
-  outline-offset: 2px;
-}
-
-.insight-mono {
-  font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
-  font-variant-numeric: tabular-nums;
-}
-
-.insight-section {
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid var(--insight-border);
-  border-radius: 10px;
-  background: var(--insight-surface);
-  box-shadow: 0 2px 8px rgb(15 23 42 / 4%);
-  transition:
-    box-shadow 180ms ease,
-    border-color 180ms ease;
-}
-
-.insight-section:hover {
-  border-color: var(--insight-border-strong);
-  box-shadow: 0 8px 22px rgb(15 23 42 / 7%);
-}
-
-.insight-refresh-error {
-  margin: 12px;
-}
-
-.insight-table-wrap {
-  width: 100%;
-  overflow-x: auto;
-}
-
-.insight-table {
-  width: 100%;
-  min-width: 720px;
-  border-collapse: collapse;
-  font-size: 13px;
-}
-
-.insight-table th,
-.insight-table td {
-  padding: 12px 15px;
-  border-bottom: 1px solid var(--insight-border);
-  text-align: left;
-  vertical-align: middle;
-}
-
-.insight-table th {
-  color: var(--insight-muted);
-  background: linear-gradient(180deg, #fbfcfe 0%, var(--insight-surface-muted) 100%);
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.insight-table tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-.insight-table tbody tr:hover {
-  background: #f7faff;
-}
-
-.insight-table tbody tr {
-  transition: background-color 140ms ease;
-}
-
-.insight-numeric {
-  text-align: right !important;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-@media (prefers-reduced-motion: reduce) {
   .insight-shell *,
   .insight-shell *::before,
   .insight-shell *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    box-sizing: border-box;
+    letter-spacing: 0;
+  }
+
+  .insight-shell button,
+  .insight-shell a,
+  .insight-shell select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .insight-shell :where(button, a, select):focus-visible {
+    outline: 2px solid var(--ui-color-ring);
+    outline-offset: 2px;
+  }
+
+  .insight-mono {
+    font-family: var(--ui-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .insight-section {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--ui-color-border);
+    border-radius: var(--ui-radius-lg);
+    background: var(--ui-color-surface);
+    box-shadow: var(--ui-shadow-xs);
+    transition:
+      box-shadow 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .insight-section:hover {
+    border-color: var(--ui-color-border-strong);
+    box-shadow: var(--ui-shadow-sm);
+  }
+
+  .insight-refresh-error {
+    margin: 12px;
+  }
+
+  .insight-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .insight-table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .insight-table th,
+  .insight-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--ui-color-border);
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  .insight-table th {
+    color: var(--ui-color-foreground-secondary);
+    background: var(--ui-color-surface-subtle);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .insight-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .insight-table tbody tr:hover {
+    background: var(--ui-color-surface-hover);
+  }
+
+  .insight-table tbody tr {
+    transition: background-color 140ms ease;
+  }
+
+  .insight-numeric {
+    text-align: right !important;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .insight-shell *,
+    .insight-shell *::before,
+    .insight-shell *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }

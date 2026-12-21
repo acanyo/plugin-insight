@@ -70,117 +70,119 @@ function findingTone(severity: string): HealthStatus {
 </template>
 
 <style scoped>
-.runtime-diagnosis {
-  overflow: hidden;
-  border: 1px solid var(--insight-border);
-  border-radius: 6px;
-  background: var(--insight-surface);
-}
-
-.diagnosis-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--insight-border);
-  background: var(--insight-surface-muted);
-}
-
-.diagnosis-header > div {
-  min-width: 0;
-}
-
-.diagnosis-header h2 {
-  margin: 7px 0 3px;
-  color: var(--insight-ink);
-  font-size: 14px;
-  font-weight: 650;
-}
-
-.diagnosis-header p,
-.finding-list p {
-  margin: 0;
-  color: var(--insight-muted);
-  font-size: 12px;
-  line-height: 1.55;
-}
-
-.diagnosis-window {
-  flex: 0 0 auto;
-  color: var(--insight-subtle);
-  font-size: 11px;
-}
-
-.runtime-metrics {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-bottom: 1px solid var(--insight-border);
-}
-
-.runtime-metrics > div {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 3px;
-  padding: 11px 13px;
-  border-right: 1px solid var(--insight-border);
-}
-
-.runtime-metrics > div:last-child {
-  border-right: 0;
-}
-
-.runtime-metrics span,
-.runtime-metrics small {
-  overflow: hidden;
-  color: var(--insight-subtle);
-  font-size: 11px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.runtime-metrics strong {
-  color: var(--insight-ink);
-  font-size: 18px;
-  font-weight: 700;
-}
-
-.finding-list {
-  padding: 2px 16px;
-}
-
-.finding-list article {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 9px 0;
-  border-bottom: 1px solid var(--insight-border);
-}
-
-.finding-list article:last-child {
-  border-bottom: 0;
-}
-
-.finding-list strong {
-  display: block;
-  margin-bottom: 2px;
-  color: var(--insight-ink);
-  font-size: 12px;
-  font-weight: 650;
-}
-
-@media (max-width: 640px) {
-  .runtime-metrics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@layer halo-plugins.insight {
+  .runtime-diagnosis {
+    overflow: hidden;
+    border: 1px solid var(--ui-color-border);
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-color-surface);
   }
 
-  .runtime-metrics > div:nth-child(2) {
+  .diagnosis-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--ui-color-border);
+    background: var(--ui-color-surface-subtle);
+  }
+
+  .diagnosis-header > div {
+    min-width: 0;
+  }
+
+  .diagnosis-header h2 {
+    margin: 7px 0 3px;
+    color: var(--ui-color-foreground);
+    font-size: 14px;
+    font-weight: 650;
+  }
+
+  .diagnosis-header p,
+  .finding-list p {
+    margin: 0;
+    color: var(--ui-color-foreground-secondary);
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .diagnosis-window {
+    flex: 0 0 auto;
+    color: var(--ui-color-foreground-muted);
+    font-size: 11px;
+  }
+
+  .runtime-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-bottom: 1px solid var(--ui-color-border);
+  }
+
+  .runtime-metrics > div {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 3px;
+    padding: 11px 13px;
+    border-right: 1px solid var(--ui-color-border);
+  }
+
+  .runtime-metrics > div:last-child {
     border-right: 0;
   }
 
-  .runtime-metrics > div:nth-child(-n + 2) {
-    border-bottom: 1px solid var(--insight-border);
+  .runtime-metrics span,
+  .runtime-metrics small {
+    overflow: hidden;
+    color: var(--ui-color-foreground-muted);
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .runtime-metrics strong {
+    color: var(--ui-color-foreground);
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .finding-list {
+    padding: 2px 16px;
+  }
+
+  .finding-list article {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--ui-color-border);
+  }
+
+  .finding-list article:last-child {
+    border-bottom: 0;
+  }
+
+  .finding-list strong {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--ui-color-foreground);
+    font-size: 12px;
+    font-weight: 650;
+  }
+
+  @media (max-width: 640px) {
+    .runtime-metrics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .runtime-metrics > div:nth-child(2) {
+      border-right: 0;
+    }
+
+    .runtime-metrics > div:nth-child(-n + 2) {
+      border-bottom: 1px solid var(--ui-color-border);
+    }
   }
 }
 </style>

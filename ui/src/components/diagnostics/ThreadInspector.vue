@@ -17,7 +17,7 @@ const { data, error, loading, refresh } = useDiagnosticResource<ThreadSnapshot>(
       </div>
       <VButton size="sm" :loading="loading" @click="refresh()">采集线程栈</VButton>
     </header>
-    <VAlert v-if="error" type="error" :title="error" :closable="false" />
+    <VAlert v-if="error" color="danger" :title="error" :closable="false" />
     <p v-if="data">
       CPU 已检查 {{ data.inspected }} / {{ data.total }} 个线程 ·
       {{ data.sampledAtMs ? formatDateTime(data.sampledAtMs) : '等待采样' }} ·

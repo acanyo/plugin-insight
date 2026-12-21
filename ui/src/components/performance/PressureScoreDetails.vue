@@ -40,17 +40,19 @@ defineProps<{ consumer: PluginConsumerItem }>()
 </template>
 
 <style scoped>
-.pressure-details {
-  font-size: 11px;
-  color: var(--insight-muted);
-}
-.pressure-details summary {
-  cursor: pointer;
-  color: var(--insight-primary);
-}
-.pressure-details[open] {
-  min-width: 300px;
-  max-width: 520px;
-  line-height: 1.6;
+@layer halo-plugins.insight {
+  .pressure-details {
+    font-size: 11px;
+    color: var(--ui-color-foreground-secondary);
+  }
+  .pressure-details summary {
+    cursor: pointer;
+    color: var(--ui-color-primary-strong);
+  }
+  .pressure-details[open] {
+    min-width: 300px;
+    max-width: 520px;
+    line-height: 1.6;
+  }
 }
 </style>

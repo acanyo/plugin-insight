@@ -61,7 +61,7 @@ const rows: { label: string; value: (summary: PluginBaselineSummary) => string }
         </select></label
       ><VButton :loading="loading" @click="refresh()">重新比较</VButton>
     </div>
-    <VAlert v-if="error" type="error" :title="error" :closable="false" />
+    <VAlert v-if="error" color="danger" :title="error" :closable="false" />
     <template v-if="data"
       ><ul>
         <li v-for="notice in data.notices" :key="notice">{{ notice }}</li>

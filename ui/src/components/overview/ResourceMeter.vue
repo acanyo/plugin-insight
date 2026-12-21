@@ -39,7 +39,8 @@ const tone = computed(() => {
 </template>
 
 <style scoped>
-.resource-meter {
+@layer halo-plugins.insight {
+  .resource-meter {
   margin-bottom: 13px;
 }
 
@@ -60,8 +61,8 @@ const tone = computed(() => {
   width: 100%;
   height: 7px;
   overflow: hidden;
-  border-radius: 3px;
-  background: #e5e7eb;
+  border-radius: var(--ui-radius-xs);
+  background: var(--ui-color-surface-muted);
 }
 
 .resource-meter__track i {
@@ -93,5 +94,6 @@ const tone = computed(() => {
 
 .resource-meter__fill--critical {
   background: var(--insight-red);
+}
 }
 </style>

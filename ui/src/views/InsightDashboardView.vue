@@ -385,7 +385,7 @@ function confirmClearMonitoringData() {
             <StatusBadge :tone="collectorSignal.status" :label="collectorSignal.label" animate />
             <span class="updated-at insight-mono">{{ updatedLabel }}</span>
           </div>
-          <VButton type="primary" size="sm" :loading="refreshing" @click="refresh()">
+          <VButton color="primary" size="sm" :loading="refreshing" @click="refresh()">
             <template #icon><RiRefreshLine /></template>
             {{ refreshing ? '刷新中' : '刷新' }}
           </VButton>
@@ -409,7 +409,7 @@ function confirmClearMonitoringData() {
     <main class="insight-content">
       <VAlert
         v-if="overviewError && overviewData"
-        type="error"
+        color="danger"
         :title="`最新运行状态刷新失败，当前显示上一次成功采样的数据：${overviewError}`"
         :closable="false"
       />
@@ -547,12 +547,13 @@ function confirmClearMonitoringData() {
 </template>
 
 <style scoped>
-.page-title-icon {
-  width: 20px;
-  height: 20px;
-  margin-right: 8px;
-  color: #1f2937;
-}
+@layer halo-plugins.insight {
+  .page-title-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+    color: var(--ui-color-foreground);
+  }
 
 .updated-at {
   color: var(--insight-muted);
@@ -660,9 +661,9 @@ function confirmClearMonitoringData() {
   align-items: center;
   justify-content: center;
   padding: 0 5px;
-  border-radius: 3px;
-  color: #ffffff;
-  background: var(--insight-red);
+  border-radius: var(--ui-radius-xs);
+  color: var(--ui-color-danger-foreground);
+  background: var(--ui-color-danger);
   font-size: 9px;
 }
 
@@ -784,5 +785,6 @@ function confirmClearMonitoringData() {
   .monitor-tabs__item--active::after {
     animation: none;
   }
+}
 }
 </style>

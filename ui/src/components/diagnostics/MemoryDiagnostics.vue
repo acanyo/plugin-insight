@@ -23,12 +23,12 @@ const points = computed(
       </div>
       <VButton size="sm" :loading="loading" @click="refresh()">刷新</VButton>
     </header>
-    <VAlert v-if="error" type="error" :title="error" :closable="false" />
+    <VAlert v-if="error" color="danger" :title="error" :closable="false" />
     <VLoading v-if="loading && !data" />
     <template v-if="data">
       <VAlert
         v-if="data.historyError"
-        type="warning"
+        color="warning"
         :title="data.historyError"
         :closable="false"
       />
@@ -45,7 +45,7 @@ const points = computed(
       <h3>GC 后堆占用 · 分钟最低值（MiB）</h3>
       <VAlert
         v-if="data.memory.sustainedGrowth"
-        type="warning"
+        color="warning"
         :title="'持续增长线索：' + formatBytes(data.memory.growthBytes)"
         :closable="false"
       />

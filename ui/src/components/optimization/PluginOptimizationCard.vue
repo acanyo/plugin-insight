@@ -93,7 +93,7 @@ function canDisable(consumer: PluginConsumerItem): boolean {
       <div class="consumer-action">
         <VButton
           v-if="canDisable(consumer) && utils.permission.has([HALO_PLUGIN_MANAGE_PERMISSION, INSIGHT_MANAGE_PERMISSION], false)"
-          type="danger"
+          color="danger"
           size="sm"
           :loading="disabling"
           @click="emit('disable', consumer)"
@@ -122,134 +122,136 @@ function canDisable(consumer: PluginConsumerItem): boolean {
 </template>
 
 <style scoped>
-.plugin-action {
-  overflow: hidden;
-  border: 1px solid var(--insight-border);
-  border-radius: 6px;
-  background: var(--insight-surface);
-}
+@layer halo-plugins.insight {
+  .plugin-action {
+    overflow: hidden;
+    border: 1px solid var(--ui-color-border);
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-color-surface);
+  }
 
-.plugin-action > header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--insight-border);
-  background: var(--insight-surface-muted);
-}
+  .plugin-action > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--ui-color-border);
+    background: var(--ui-color-surface-subtle);
+  }
 
-.plugin-action header > div {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-}
+  .plugin-action header > div {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
 
-.plugin-action h2 {
-  margin: 0;
-  color: var(--insight-ink);
-  font-size: 13px;
-  font-weight: 650;
-}
+  .plugin-action h2 {
+    margin: 0;
+    color: var(--ui-color-foreground);
+    font-size: 13px;
+    font-weight: 650;
+  }
 
-.plugin-action header span,
-.section-eyebrow,
-.consumer-identity span,
-.consumer-action span,
-.consumer-empty p {
-  color: var(--insight-subtle);
-  font-size: 11px;
-}
+  .plugin-action header span,
+  .section-eyebrow,
+  .consumer-identity span,
+  .consumer-action span,
+  .consumer-empty p {
+    color: var(--ui-color-foreground-muted);
+    font-size: 11px;
+  }
 
-.consumer-content {
-  display: grid;
-  align-items: center;
-  grid-template-columns: minmax(200px, 1fr) minmax(300px, 1.25fr) auto;
-  gap: 16px;
-  padding: 13px 14px;
-}
-
-.consumer-identity > div {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.consumer-identity strong {
-  color: var(--insight-ink);
-  font-size: 13px;
-  font-weight: 650;
-}
-
-.consumer-identity p,
-.consumer-empty p {
-  margin: 7px 0 0;
-  color: var(--insight-muted);
-  font-size: 11px;
-  line-height: 1.5;
-}
-
-.consumer-evidence {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.consumer-evidence > div {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.consumer-evidence span {
-  color: var(--insight-subtle);
-  font-size: 10px;
-}
-
-.consumer-evidence strong {
-  overflow: hidden;
-  color: var(--insight-ink);
-  font-size: 12px;
-  font-weight: 650;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.consumer-action {
-  display: flex;
-  max-width: 150px;
-  align-items: flex-end;
-  flex-direction: column;
-  gap: 5px;
-  text-align: right;
-}
-
-.consumer-empty {
-  padding: 16px;
-}
-
-.consumer-empty strong {
-  color: var(--insight-ink);
-  font-size: 12px;
-}
-
-@media (max-width: 760px) {
   .consumer-content {
-    grid-template-columns: 1fr;
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(200px, 1fr) minmax(300px, 1.25fr) auto;
+    gap: 16px;
+    padding: 13px 14px;
+  }
+
+  .consumer-identity > div {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .consumer-identity strong {
+    color: var(--ui-color-foreground);
+    font-size: 13px;
+    font-weight: 650;
+  }
+
+  .consumer-identity p,
+  .consumer-empty p {
+    margin: 7px 0 0;
+    color: var(--ui-color-foreground-secondary);
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .consumer-evidence {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .consumer-evidence > div {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .consumer-evidence span {
+    color: var(--ui-color-foreground-muted);
+    font-size: 10px;
+  }
+
+  .consumer-evidence strong {
+    overflow: hidden;
+    color: var(--ui-color-foreground);
+    font-size: 12px;
+    font-weight: 650;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .consumer-action {
-    max-width: none;
-    align-items: flex-start;
-    text-align: left;
+    display: flex;
+    max-width: 150px;
+    align-items: flex-end;
+    flex-direction: column;
+    gap: 5px;
+    text-align: right;
   }
-}
 
-@media (max-width: 480px) {
-  .consumer-evidence {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .consumer-empty {
+    padding: 16px;
+  }
+
+  .consumer-empty strong {
+    color: var(--ui-color-foreground);
+    font-size: 12px;
+  }
+
+  @media (max-width: 760px) {
+    .consumer-content {
+      grid-template-columns: 1fr;
+    }
+
+    .consumer-action {
+      max-width: none;
+      align-items: flex-start;
+      text-align: left;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .consumer-evidence {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 }
 </style>

@@ -108,7 +108,8 @@ function phaseLabel(plugin: PluginRuntimeInfo): string {
 </template>
 
 <style scoped>
-.summary-details {
+@layer halo-plugins.insight {
+  .summary-details {
   display: grid;
   margin: 0;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -253,5 +254,6 @@ function phaseLabel(plugin: PluginRuntimeInfo): string {
     align-items: flex-start;
     text-align: left;
   }
+}
 }
 </style>

@@ -120,7 +120,7 @@ const throughputPoints = computed<ChartPoint[]>(() =>
     <VAlert
       v-if="error && trends"
       class="insight-refresh-error overview-trends__error"
-      type="error"
+      color="danger"
       :title="`趋势数据刷新失败：${error}`"
       :closable="false"
     />
@@ -242,20 +242,22 @@ const throughputPoints = computed<ChartPoint[]>(() =>
 </template>
 
 <style scoped>
-.overview-trends {
-  display: grid;
-  min-width: 0;
-  gap: 12px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.overview-trends__error {
-  grid-column: 1 / -1;
-}
-
-@media (max-width: 820px) {
+@layer halo-plugins.insight {
   .overview-trends {
-    grid-template-columns: 1fr;
+    display: grid;
+    min-width: 0;
+    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .overview-trends__error {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 820px) {
+    .overview-trends {
+      grid-template-columns: 1fr;
+    }
   }
 }
 </style>

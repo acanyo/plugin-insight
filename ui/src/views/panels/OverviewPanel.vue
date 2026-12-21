@@ -68,7 +68,8 @@ const emit = defineEmits<{
 </template>
 
 <style scoped>
-.overview-panel {
+@layer halo-plugins.insight {
+  .overview-panel {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -108,5 +109,6 @@ const emit = defineEmits<{
   .overview-panel__plugin-status {
     grid-column: auto;
   }
+}
 }
 </style>

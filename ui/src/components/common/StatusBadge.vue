@@ -13,11 +13,11 @@ const props = defineProps<{
   animate?: boolean
 }>()
 
-const state = computed(() => {
+const color = computed<'success' | 'warning' | 'danger' | 'neutral'>(() => {
   if (props.tone === 'healthy') return 'success'
   if (props.tone === 'warning') return 'warning'
-  if (props.tone === 'critical') return 'error'
-  return 'default'
+  if (props.tone === 'critical') return 'danger'
+  return 'neutral'
 })
 
 const resolvedLabel = computed(() => {
@@ -30,5 +30,5 @@ const resolvedLabel = computed(() => {
 </script>
 
 <template>
-  <VStatusDot :state="state" :text="resolvedLabel" :animate="animate" />
+  <VStatusDot :color="color" :text="resolvedLabel" :animate="animate" />
 </template>

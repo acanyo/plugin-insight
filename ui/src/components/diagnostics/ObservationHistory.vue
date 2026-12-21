@@ -52,7 +52,7 @@ function restore(item: Observation) {
     </header>
     <VAlert
       v-if="error || actionError"
-      type="error"
+      color="danger"
       :title="error || actionError || ''"
       :closable="false"
     />

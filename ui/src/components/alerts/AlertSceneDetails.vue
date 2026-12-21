@@ -39,7 +39,8 @@ const scene = computed(() => alertScene(props.alert))
   </details>
 </template>
 <style scoped>
-.alert-scene {
+@layer halo-plugins.insight {
+  .alert-scene {
   margin-top: 12px;
   font-size: 11px;
   line-height: 1.6;
@@ -47,5 +48,6 @@ const scene = computed(() => alertScene(props.alert))
 .alert-scene summary {
   cursor: pointer;
   color: var(--insight-primary);
+}
 }
 </style>

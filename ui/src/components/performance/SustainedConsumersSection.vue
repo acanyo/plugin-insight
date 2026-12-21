@@ -125,7 +125,8 @@ function consumerTone(level: ConsumerPressureLevel): HealthStatus {
 </template>
 
 <style scoped>
-.consumer-list {
+@layer halo-plugins.insight {
+  .consumer-list {
   display: flex;
   flex-direction: column;
 }
@@ -218,5 +219,6 @@ function consumerTone(level: ConsumerPressureLevel): HealthStatus {
   .consumer-list {
     overflow-x: auto;
   }
+}
 }
 </style>

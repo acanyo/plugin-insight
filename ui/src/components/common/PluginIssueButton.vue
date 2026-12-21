@@ -72,54 +72,57 @@ async function copyReport() {
 </template>
 
 <style scoped>
-.issue-draft {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
+@layer halo-plugins.insight {
+  .issue-draft {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
 
-.issue-draft p {
-  margin: 0;
-  color: var(--insight-muted);
-  font-size: 12px;
-  overflow-wrap: anywhere;
-}
+  .issue-draft p {
+    margin: 0;
+    color: var(--ui-color-foreground-secondary);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
 
-.issue-draft label {
-  color: var(--insight-ink);
-  font-size: 12px;
-  font-weight: 600;
-}
+  .issue-draft label {
+    color: var(--ui-color-foreground);
+    font-size: 12px;
+    font-weight: 600;
+  }
 
-.issue-draft input,
-.issue-draft textarea {
-  width: 100%;
-  padding: 8px;
-  border: 1px solid var(--insight-border);
-  border-radius: 4px;
-  color: var(--insight-ink);
-  background: var(--insight-surface);
-  font: inherit;
-  font-size: 12px;
-}
+  .issue-draft input,
+  .issue-draft textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--ui-color-input);
+    border-radius: var(--ui-radius-sm);
+    color: var(--ui-color-foreground);
+    background: var(--ui-color-surface);
+    font: inherit;
+    font-size: 12px;
+  }
 
-.issue-draft textarea {
-  max-height: 45vh;
-  resize: vertical;
-}
+  .issue-draft textarea {
+    max-height: 45vh;
+    resize: vertical;
+  }
 
-.issue-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-}
+  .issue-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
 
-.issue-link {
-  padding: 7px 12px;
-  border-radius: 4px;
-  color: white;
-  background: var(--insight-primary);
-  font-size: 12px;
-  font-weight: 600;
+  .issue-link {
+    padding: 7px 12px;
+    border-radius: var(--ui-radius-sm);
+    color: var(--ui-color-primary-foreground);
+    background: var(--ui-color-primary);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+  }
 }
 </style>

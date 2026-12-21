@@ -32,7 +32,7 @@ const emit = defineEmits<{
   <VModal :width="780" title="性能诊断与优化" :layer-closable="false" @close="emit('close')">
     <div class="optimization-modal">
       <VLoading v-if="loading && !status" />
-      <VAlert v-else-if="error && !status" type="error" :title="error" :closable="false">
+      <VAlert v-else-if="error && !status" color="danger" :title="error" :closable="false">
         <template #actions>
           <VButton size="sm" @click="emit('retry')">重新诊断</VButton>
         </template>
@@ -73,56 +73,58 @@ const emit = defineEmits<{
           <template #icon><RiRefreshLine /></template>
           重新诊断
         </VButton>
-        <VButton type="primary" @click="emit('close')">完成</VButton>
+        <VButton color="primary" @click="emit('close')">完成</VButton>
       </div>
     </template>
   </VModal>
 </template>
 
 <style scoped>
-.optimization-modal {
-  display: flex;
-  min-height: 280px;
-  max-height: min(72vh, 760px);
-  overflow-y: auto;
-  flex-direction: column;
-  gap: 12px;
-  padding-right: 2px;
-}
-
-.safety-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  padding: 9px 12px;
-  border-left: 2px solid var(--insight-primary);
-  color: var(--insight-muted);
-  background: var(--insight-primary-soft);
-}
-
-.safety-note svg {
-  width: 16px;
-  height: 16px;
-  flex: 0 0 auto;
-  margin-top: 1px;
-  color: var(--insight-primary);
-}
-
-.safety-note p {
-  margin: 0;
-  font-size: 11px;
-  line-height: 1.55;
-}
-
-.optimization-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-}
-
-@media (max-width: 640px) {
+@layer halo-plugins.insight {
   .optimization-modal {
-    max-height: 74vh;
+    display: flex;
+    min-height: 280px;
+    max-height: min(72vh, 760px);
+    overflow-y: auto;
+    flex-direction: column;
+    gap: 12px;
+    padding-right: 2px;
+  }
+
+  .safety-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 9px 12px;
+    border-left: 2px solid var(--ui-color-primary-strong);
+    color: var(--ui-color-foreground-secondary);
+    background: var(--ui-color-primary-soft);
+  }
+
+  .safety-note svg {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+    margin-top: 1px;
+    color: var(--ui-color-primary-strong);
+  }
+
+  .safety-note p {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.55;
+  }
+
+  .optimization-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  @media (max-width: 640px) {
+    .optimization-modal {
+      max-height: 74vh;
+    }
   }
 }
 </style>

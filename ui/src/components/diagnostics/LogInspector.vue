@@ -123,7 +123,7 @@ function readNewLogs() {
       <VButton :loading="loading" @click="queryLogs">查询</VButton>
       <VButton :disabled="loading || !snapshotId" @click="readNewLogs">读取新增日志</VButton>
     </form>
-    <VAlert v-if="error" type="error" :title="error" :closable="false" />
+    <VAlert v-if="error" color="danger" :title="error" :closable="false" />
     <p>{{ data?.message }}</p>
     <p v-if="data?.capturedAtMs">快照时间：{{ formatDateTime(data.capturedAtMs) }}</p>
     <p v-if="selectedPlugin && !selectedPlugin.indexed">

@@ -50,7 +50,7 @@ watch(selectedRange, () => void refresh())
         >
         <VButton :loading="loading" @click="refresh()">刷新</VButton>
       </div>
-      <VAlert v-if="error" type="error" :title="error" :closable="false" />
+      <VAlert v-if="error" color="danger" :title="error" :closable="false" />
       <template v-if="data">
         <p>
           {{ data.plugin.name }} · {{ data.plugin.version }} ·
@@ -76,9 +76,11 @@ watch(selectedRange, () => void refresh())
   </VModal>
 </template>
 <style scoped>
-.plugin-detail {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+@layer halo-plugins.insight {
+  .plugin-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
 }
 </style>

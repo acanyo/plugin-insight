@@ -48,7 +48,8 @@ const distribution = computed(() => {
 </template>
 
 <style scoped>
-.code-distribution {
+@layer halo-plugins.insight {
+  .code-distribution {
   display: flex;
   flex-direction: column;
   padding: 9px 14px;
@@ -71,8 +72,8 @@ const distribution = computed(() => {
 .code-row__bar {
   height: 6px;
   overflow: hidden;
-  border-radius: 3px;
-  background: #e5e7eb;
+  border-radius: var(--ui-radius-xs);
+  background: var(--ui-color-surface-muted);
 }
 
 .code-row__bar i {
@@ -118,5 +119,6 @@ const distribution = computed(() => {
 .code-row small {
   color: var(--insight-muted);
   text-align: right;
+}
 }
 </style>

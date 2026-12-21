@@ -19,7 +19,8 @@ defineProps<{
 </template>
 
 <style scoped>
-.metric-card {
+@layer halo-plugins.insight {
+  .metric-card {
   position: relative;
   display: flex;
   min-width: 0;
@@ -41,7 +42,7 @@ defineProps<{
 .metric-card:hover {
   z-index: 1;
   background: var(--insight-surface-muted);
-  box-shadow: 0 7px 18px rgb(15 23 42 / 8%);
+  box-shadow: var(--ui-shadow-md);
   transform: translateY(-2px);
 }
 
@@ -67,7 +68,7 @@ defineProps<{
   width: 28px;
   height: 28px;
   flex: 0 0 28px;
-  border-radius: 6px;
+  border-radius: var(--ui-radius-md);
   place-items: center;
   color: var(--insight-subtle);
   background: var(--insight-surface-muted);
@@ -97,5 +98,6 @@ defineProps<{
   line-height: 28px;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
 }
 </style>

@@ -26,10 +26,10 @@ const labels: Record<string, string> = {
       </div>
       <VButton size="sm" :loading="loading" @click="refreshAll">刷新</VButton>
     </header>
-    <VAlert v-if="error" type="error" :title="error" :closable="false" />
+    <VAlert v-if="error" color="danger" :title="error" :closable="false" />
     <VAlert
       v-if="data && !data.available"
-      type="warning"
+      color="warning"
       title="业务任务状态暂不可用"
       :closable="false"
     />
@@ -85,7 +85,7 @@ const labels: Record<string, string> = {
       <summary>最近 60 次任务快照</summary>
       <VAlert
         v-if="history.error.value"
-        type="error"
+        color="danger"
         :title="history.error.value"
         :closable="false"
       />
